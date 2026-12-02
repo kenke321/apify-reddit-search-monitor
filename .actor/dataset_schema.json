@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Reddit Posts Overview",
+      "transformation": {
+        "fields": [
+          "subreddit",
+          "title",
+          "score",
+          "numComments",
+          "author",
+          "createdIso",
+          "matchedQuery",
+          "permalink"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "subreddit": { "label": "Subreddit", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "score": { "label": "Upvotes", "format": "number" },
+          "numComments": { "label": "Comments", "format": "number" },
+          "author": { "label": "Author", "format": "text" },
+          "createdIso": { "label": "Created (UTC)", "format": "date" },
+          "matchedQuery": { "label": "Query", "format": "text" },
+          "permalink": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

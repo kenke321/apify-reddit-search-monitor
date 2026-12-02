@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "reddit-search-monitor",
+  "title": "Reddit Search & Keyword Monitor Scraper",
+  "description": "Fast, lightweight Reddit Search Scraper & Keyword Monitor. Extract Reddit posts, comments, upvotes, and clean AI/RAG-ready JSON by keyword or subreddit — no login required.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

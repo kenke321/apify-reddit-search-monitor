@@ -1,0 +1,79 @@
+{
+  "title": "Reddit Search & Keyword Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Search Keywords / Queries",
+      "type": "array",
+      "description": "Keywords or search queries to monitor on Reddit (e.g., 'AI agent', 'CRM software'). Leave empty if you want to fetch latest/top posts from specific subreddits.",
+      "editor": "stringList",
+      "default": ["AI agent"],
+      "prefill": ["AI agent"]
+    },
+    "subreddits": {
+      "title": "Subreddits (Optional)",
+      "type": "array",
+      "description": "Optional list of subreddit names (without 'r/', e.g., 'SaaS', 'entrepreneur') to restrict search or monitor directly. Leave empty to search across all of Reddit.",
+      "editor": "stringList",
+      "default": ["SaaS"],
+      "prefill": ["SaaS"]
+    },
+    "sort": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "How to sort search results or subreddit feeds.",
+      "editor": "select",
+      "enum": ["new", "relevance", "hot", "top", "comments"],
+      "enumTitles": ["New (Latest)", "Relevance", "Hot", "Top", "Most Commented"],
+      "default": "new"
+    },
+    "timeFilter": {
+      "title": "Time Range",
+      "type": "string",
+      "description": "Restrict results to a specific time window.",
+      "editor": "select",
+      "enum": ["hour", "day", "week", "month", "year", "all"],
+      "enumTitles": ["Past Hour", "Past 24 Hours", "Past Week", "Past Month", "Past Year", "All Time"],
+      "default": "month"
+    },
+    "maxItems": {
+      "title": "Max Posts to Extract",
+      "type": "integer",
+      "description": "Maximum number of unique Reddit posts to return.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "includeComments": {
+      "title": "Include Top Comments",
+      "type": "boolean",
+      "description": "Fetch top comments for each matched post (useful for sentiment analysis and lead discovery).",
+      "default": false
+    },
+    "maxCommentsPerPost": {
+      "title": "Max Comments per Post",
+      "type": "integer",
+      "description": "Maximum number of comments to attach to each post when Include Top Comments is enabled.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "includeNsfw": {
+      "title": "Include NSFW Posts",
+      "type": "boolean",
+      "description": "Whether to include NSFW (18+) posts in results.",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Recommended: Use Apify Residential Proxy for global Reddit search. Subreddit monitoring automatically falls back to lightweight public archive APIs if blocked.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": ["RESIDENTIAL"]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Reddit Search & Keyword Monitor Output",
+  "properties": {
+    "posts": {
+      "type": "string",
+      "title": "Scraped Reddit Posts",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
