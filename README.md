@@ -1,13 +1,21 @@
 # Reddit Search & Keyword Monitor Scraper
 
-Extract fresh Reddit posts, discussions, upvotes, and top comments by **keyword** or **subreddit** in seconds — no Reddit login or API key required, with clean **AI/RAG-ready Markdown & JSON output**.
+[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify%20Cloud-00C853?style=for-the-badge)](https://apify.com/extensive_rubble/apify-reddit-search-monitor)
 
-## Why use this Reddit Search Scraper?
+Extract fresh Reddit posts, discussions, upvotes, and top comments by **keyword** or **subreddit** in seconds — **no Reddit login, cookies, or OAuth API key required**. Outputs structured JSON, CSV, Excel, and clean **AI/RAG-ready Markdown**.
 
-- **Brand & Keyword Monitoring**: Track mentions of your brand, competitors, or product category across Reddit on a schedule (n8n, Make, Zapier, or Apify Schedules).
-- **B2B Lead & Pain-Point Discovery**: Find users actively asking for software recommendations or complaining about competitors in target subreddits (`r/SaaS`, `r/entrepreneur`, `r/startups`, etc.).
-- **AI & RAG Market Sentiment**: Every post includes a clean `markdown` field ready to feed directly into LLMs, vector databases, or MCP AI agents.
-- **Fast, Lightweight & Resilient**: Pure HTTP architecture (no slow headless browser), with automatic proxy support and fallback archiving so your runs stay fast and reliable.
+## Key Business Use Cases
+
+- **Real-Time Brand & Competitor Monitoring**: Schedule hourly or daily runs to track every mention of your brand, competitors, or niche keywords across Reddit.
+- **B2B SaaS Lead Generation**: Discover high-intent buyers actively asking for software recommendations or complaining about incumbents in `r/SaaS`, `r/entrepreneur`, `r/startups`, and industry subreddits.
+- **AI Agents, RAG & Sentiment Analysis**: Every post includes a pre-formatted `markdown` field ready for LangChain, LlamaIndex, Pinecone, OpenAI, Claude, or **Apify MCP Server** agents.
+
+## How to Scrape Reddit Without an API Key
+
+1. Enter one or more keywords in **Search Keywords** (e.g., `["AI agent", "CRM alternative"]`).
+2. Optionally specify **Subreddits** (e.g., `["SaaS", "marketing"]`) to focus on high-signal communities.
+3. Choose **Sort Order** (`new`, `relevance`, `hot`, `top`, `comments`) and **Time Range** (`hour`, `day`, `week`, `month`, `year`, `all`).
+4. Click **Start** — download clean JSON/CSV or connect directly to **n8n, Make, or Zapier**.
 
 ## Sample Output (JSON)
 
@@ -34,22 +42,49 @@ Extract fresh Reddit posts, discussions, upvotes, and top comments by **keyword*
 }
 ```
 
+## API Usage (Python & Node.js)
+
+### Python
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("extensive_rubble/apify-reddit-search-monitor").call(run_input={
+    "queries": ["AI agent"],
+    "subreddits": ["SaaS"],
+    "sort": "new",
+    "timeFilter": "week",
+    "maxItems": 50,
+})
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item["subreddit"], item["title"], item["permalink"])
+```
+
+### Node.js
+```javascript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: 'YOUR_APIFY_TOKEN' });
+const run = await client.actor('extensive_rubble/apify-reddit-search-monitor').call({
+    queries: ['AI agent'],
+    subreddits: ['SaaS'],
+    maxItems: 50,
+});
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
 ## Pricing
 
-Simple **Pay-Per-Event** pricing — you only pay for the Reddit posts actually extracted (no monthly rental fees). Lightweight HTTP execution keeps your compute usage minimal.
+Simple **Pay-Per-Event** pricing at **$2.00 per 1,000 Reddit posts** (`$0.002 / post`). No monthly rental fee — pay only for actual posts extracted.
 
-## Input Parameters
+## FAQ
 
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| `queries` | `string[]` | Keywords or phrases to search (e.g., `["AI agent", "web scraping"]`). |
-| `subreddits` | `string[]` | Optional subreddits (without `r/`) to scope your search or monitor directly. |
-| `sort` | `string` | `new`, `relevance`, `hot`, `top`, or `comments`. |
-| `timeFilter` | `string` | `hour`, `day`, `week`, `month`, `year`, or `all`. |
-| `maxItems` | `integer` | Maximum unique posts to return (default `25`, up to `5,000`). |
-| `includeComments` | `boolean` | Attach top comments to each post (default `false`). |
-| `proxyConfiguration` | `object` | Recommended: Apify Residential Proxy for global Reddit search. |
+**Do I need a Reddit account or API key?**
+No. This Actor extracts publicly available Reddit discussions without login or OAuth credentials.
 
-## Integrations
+**Can I connect this to n8n, Make, or AI Agents (MCP)?**
+Yes. Use the official Apify integration in n8n/Make/Zapier or connect via the Apify MCP Server so AI agents can search Reddit on demand.
 
-Connect directly via **Apify API**, **MCP Server** for AI agents, **n8n**, **Make**, **Zapier**, or export to **JSON / CSV / Excel / Google Sheets**.
+**How does it handle Reddit rate limits?**
+It uses lightweight HTTP requests with Apify Proxy support and an automatic public-archive fallback for subreddit monitoring to maintain high reliability.
